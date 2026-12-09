@@ -1,0 +1,47 @@
+
+class BikeAndPath:
+    n = 4
+
+    def findpath(self, maze, row, col, path):
+
+        # heck boundaries
+        if row < 0 or col < 0 or row >= self.n or col >= self.n:
+            return False
+
+        #Check pothole or already visited
+        if maze[row][col] == 0:
+            return False
+
+        
+        if row == self.n - 1 and col == self.n - 1:
+            print(path)
+            return True
+
+        #Mark current cell as visited
+        maze[row][col] = 0
+
+        #Move DOWN
+        self.findpath(maze, row + 1, col, path + "D")
+
+        #Move UP
+        self.findpath(maze, row - 1, col, path + "U")
+
+        #Move RIGHT
+        self.findpath(maze, row, col + 1, path + "R")
+
+        #Move LEFT
+        self.findpath(maze, row, col - 1, path + "L")
+
+        #Backtracking
+        maze[row][col] = 1
+
+
+maze = [
+    [1, 1, 0, 1],
+    [1, 1, 1, 1],
+    [0, 1, 0, 1],
+    [1, 1, 1, 1]
+]
+
+obj = BikeAndPath()
+obj.findpath(maze, 0, 0, "")
